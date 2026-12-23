@@ -13,6 +13,10 @@
       "type": "dp-hero",
       "name": "Denting Painting Hero",
       "settings": {
+        "feat1": "✓ Dent Removal",
+        "feat2": "✓ Scratch Removal",
+        "feat3": "✓ Panel Repainting",
+        "feat4": "✓ Color Matching",
         "badge": "Denting & Painting Services • Karachi",
         "hero_title": "Professional",
         "hero_highlight": "Denting & Painting",
@@ -23,15 +27,7 @@
         "trust3": "Exact Color Matching",
         "btn1_text": "Get Free Quote",
         "btn1_url": "",
-        "btn2_text": "WhatsApp Us",
-        "stat1_num": "500+",
-        "stat1_lbl": "Cars Repaired",
-        "stat2_num": "4.9⭐",
-        "stat2_lbl": "Google Rating",
-        "stat3_num": "100%",
-        "stat3_lbl": "Color Match",
-        "stat4_num": "2+",
-        "stat4_lbl": "Years in Karachi"
+        "btn2_text": "WhatsApp Us"
       }
     },
     "dp_services_MxgrM6": {
@@ -123,10 +119,10 @@
           "type": "price_row",
           "settings": {
             "service": "Bumper Repair & Repaint",
-            "price1": "PKR 6,000",
-            "price2": "PKR 8,000",
-            "price3": "PKR 10,000",
-            "price4": "PKR 12,000"
+            "price1": "PKR 10,000",
+            "price2": "PKR 12,500",
+            "price3": "PKR 15,000",
+            "price4": "PKR 18,000"
           }
         },
         "price_row_qHkQif": {
