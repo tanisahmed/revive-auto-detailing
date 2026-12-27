@@ -1,0 +1,62 @@
+{%- comment -%}
+  Customer ko booking mail. Har form Formspree ko jata hai; yeh usi waqt
+  customer ki copy Google Apps Script ko bhejta hai. Formspree ki request nahi badalti.
+{%- endcomment -%}
+<script>
+(function () {
+  var MAIL_URL = 'https://script.google.com/macros/s/AKfycbw-uaZtyCRHkGRSlgKmA1CumyTdyreBx727MeKl1gkd-IsxUlyZiKM56apVLI0YCXC9/exec';
+  var SERVICES = {
+    'ppf': 'Paint Protection Film',
+    'color-ppf': 'Color PPF',
+    'uv-inspection': 'UV Paint Inspection',
+    'denting-painting': 'Denting & Painting'
+  };
+  if (!window.fetch || window.radCustomerMail) return;
+
+  function build(d) {
+    var text = String(d.message || d.body || '');
+    var tag = text.match(/\[booking_type:([a-z-]+)\]\s*\[booking_ref:([A-Z0-9-]+)\]/i);
+    function line(label) {
+      if (!tag) return '';
+      var hit = text.split('\n').filter(function (l) { return l.indexOf(label + ': ') === 0; })[0];
+      return hit ? hit.slice(label.length + 2).trim() : '';
+    }
+    var start = line('Starting Price');
+    var email = String(d.customer_email || d.email || d._replyto || '').trim();
+    if (email.indexOf('@') < 1) return null;
+    return {
+      type: /Booking/.test(d._subject || '') ? 'booking' : 'contact',
+      email: email,
+      name: d.customer_name || d.name || line('Customer'),
+      ref: d.booking_ref || (tag ? tag[2] : ''),
+      service: d.service || d.services || line('Services') || (tag ? SERVICES[tag[1]] || '' : ''),
+      vehicle: d.car || (d.customer_name ? d.vehicle : '') || line('Vehicle'),
+      vehicle_type: d.vehicle_type || (d.services ? String(d.vehicle || '').replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }).replace(/\bsuv\b/i, 'SUV').replace(/\bxl\b/i, 'XL') : '') || line('Vehicle Type'),
+      package: d.package || line('Package'),
+      date: d.date || line('Date'),
+      time: d.time || line('Time'),
+      price: d.total_price || d.estimated_total || line('Price') || (start ? 'Starting ' + start : '') || line('Inspection Fee'),
+      discount: line('5% Discount'),
+      pay: line('Amount to Pay')
+    };
+  }
+  window.radCustomerMail = build;
+
+  var realFetch = window.fetch;
+  window.fetch = function (url, opts) {
+    try {
+      if (typeof url === 'string' && url.indexOf('https://formspree.io/') === 0 && opts && opts.body) {
+        var mail = build(JSON.parse(opts.body));
+        if (mail) {
+          realFetch.call(window, MAIL_URL, {
+            method: 'POST', mode: 'no-cors', keepalive: true,
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(mail)
+          }).catch(function () {});
+        }
+      }
+    } catch (e) {}
+    return realFetch.apply(window, arguments);
+  };
+})();
+</script>
