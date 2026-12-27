@@ -193,6 +193,7 @@ function dpSubmit() {
       body: body
     })
   }).then(function(res){
+    firePixelLead({service:'Denting & Painting', value: 0});
     document.getElementById('dp-form-wrap').style.display = 'none';
     document.getElementById('dp-success').style.display = 'block';
   }).catch(function(){
@@ -217,21 +218,6 @@ document.getElementById('dp-date').min = new Date().toISOString().split('T')[0];
       }
     } catch(e) {}
   }
-</script>
-
-
-<script>
-(function(){
-  try {
-    if(typeof fbq === 'function') {
-      fbq('track', 'InitiateCheckout', {
-        content_name: 'Denting & Painting Booking Form',
-        content_category: 'Automotive Service',
-        num_items: 1
-      });
-    }
-  } catch(e) {}
-})();
 </script>
 
 {% schema %}

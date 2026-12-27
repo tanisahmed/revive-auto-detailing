@@ -386,6 +386,7 @@
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({_subject:'UV Inspection Booking: '+ref+' — '+bd.fn,_replyto:bd.em||'',message:body})
     }).then(function(){
+      firePixelLead({service:'UV Paint Inspection', value: bd.price||0});
       el('uv-s4').style.display='none';
       el('uv-success').style.display='block';
       document.querySelector('.rad-uv-prog').style.display='none';
@@ -410,21 +411,6 @@
       }
     } catch(e) {}
   }
-</script>
-
-
-<script>
-(function(){
-  try {
-    if(typeof fbq === 'function') {
-      fbq('track', 'InitiateCheckout', {
-        content_name: 'UV Paint Inspection Booking Form',
-        content_category: 'Automotive Service',
-        num_items: 1
-      });
-    }
-  } catch(e) {}
-})();
 </script>
 
 {% schema %}

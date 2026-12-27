@@ -132,6 +132,17 @@ function lfSubmit() {
     })
   }).catch(function(){});
 
+  // ── Meta Pixel — Lead Event ──
+  try {
+    if (typeof fbq === 'function') {
+      fbq('track', 'Lead', {
+        content_name: 'Free Estimate - ' + service,
+        content_category: 'Automotive Service',
+        value: 0,
+        currency: 'PKR'
+      });
+    }
+  } catch(e) {}
   document.getElementById('rad-lf-form').style.display = 'none';
   document.getElementById('rad-lf-success').classList.add('show');
 }

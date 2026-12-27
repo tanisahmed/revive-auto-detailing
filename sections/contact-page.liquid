@@ -170,6 +170,17 @@ function cfSubmit() {
       message: document.getElementById('cf-msg').value
     })
   }).catch(function(){});
+  // ── Meta Pixel — Lead Event ──
+  try {
+    if (typeof fbq === 'function') {
+      fbq('track', 'Lead', {
+        content_name: 'Contact Form - ' + (document.getElementById('cf-service').value || 'General Enquiry'),
+        content_category: 'Automotive Service',
+        value: 0,
+        currency: 'PKR'
+      });
+    }
+  } catch(e) {}
   document.getElementById('rad-cf-form-body').style.display = 'none';
   document.getElementById('rad-cf-success').classList.add('show');
 }

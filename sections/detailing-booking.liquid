@@ -545,6 +545,7 @@
     document.querySelector('.rad-steps').style.display='none';
     var s=document.getElementById(sid+'-rad-bsuccess');
     s.classList.add('show');
+    firePixelLead({service:'Car Detailing', value: bd.price>0?bd.price:0});
     document.getElementById(sid+'-ss-ref').textContent=ref;
     document.getElementById(sid+'-ss-dt').textContent=ds+' at '+(bd.tm||'');
     document.getElementById(sid+'-ss-pkg').textContent=(bd.pkLabel||'')+(bd.vt?' - '+vtLabels[bd.vt]:'');
@@ -566,21 +567,6 @@
       }
     } catch(e) {}
   }
-</script>
-
-
-<script>
-(function(){
-  try {
-    if(typeof fbq === 'function') {
-      fbq('track', 'InitiateCheckout', {
-        content_name: 'Car Detailing Booking Form',
-        content_category: 'Automotive Service',
-        num_items: 1
-      });
-    }
-  } catch(e) {}
-})();
 </script>
 
 {% schema %}

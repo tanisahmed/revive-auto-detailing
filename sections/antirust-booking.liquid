@@ -350,9 +350,8 @@
         whatsapp_link:'https://wa.me/'+cleanPhone
       })
     }).catch(function(){});
-    document.
-    firePixelLead({service:'Anti-Rust Undercoating', value: 0});
-    getElementById('cer-bform').style.display='none';
+    firePixelLead({service:'Anti-Rust Undercoating', value: cbd.price||0});
+    document.getElementById('cer-bform').style.display='none';
     document.querySelector('.rad-cer-prog').style.display='none';
     document.querySelector('.rad-cer-steps').style.display='none';
     var s=document.getElementById('cer-bsuccess');s.classList.add('show');
@@ -377,21 +376,6 @@
       }
     } catch(e) {}
   }
-</script>
-
-
-<script>
-(function(){
-  try {
-    if(typeof fbq === 'function') {
-      fbq('track', 'InitiateCheckout', {
-        content_name: 'Anti-Rust Booking Form',
-        content_category: 'Automotive Service',
-        num_items: 1
-      });
-    }
-  } catch(e) {}
-})();
 </script>
 
 {% schema %}
