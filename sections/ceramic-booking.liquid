@@ -136,7 +136,7 @@
             <div class="rad-ferr" id="ceramic-re-ph">Enter a valid phone number</div>
           </div>
           <div class="rad-fg">
-            <label class="rad-fl" for="ceramic-rf-em">Email Address <em>*</em></label>
+            <label class="rad-fl" for="ceramic-rf-em">Email Address</label>
             <input type="email" id="ceramic-rf-em" class="rad-fi" placeholder="you@example.com" autocomplete="email">
             <div class="rad-ferr" id="ceramic-re-em">Enter a valid email</div>
           </div>
@@ -400,7 +400,7 @@
     return ok;
   }
   var ne=function(v){return v.length>0;};
-  var isEmail=function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);};
+  var isEmail=function(v){return !v.trim()||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);};
   var isPhone=function(v){return v.replace(/\D/g,'').length>=10;};
 
   function validate(step){
@@ -549,7 +549,7 @@
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({
         _subject:'Ceramic Coating Booking: '+ref+' - '+(bd.fn||'')+' '+(bd.ln||''),
-        _replyto:bd.em||'',
+        _replyto:bd.em||undefined,
         service:'Ceramic Coating',
         booking_ref:ref,
         submitted:new Date().toLocaleString('en-PK',{timeZone:'Asia/Karachi'}),
@@ -635,21 +635,6 @@
       }
     } catch(e) {}
   }
-</script>
-
-
-<script>
-(function(){
-  try {
-    if(typeof fbq === 'function') {
-      fbq('track', 'InitiateCheckout', {
-        content_name: 'Ceramic Coating Booking Form',
-        content_category: 'Automotive Service',
-        num_items: 1
-      });
-    }
-  } catch(e) {}
-})();
 </script>
 
 {% schema %}

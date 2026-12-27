@@ -299,7 +299,7 @@
         </div>
 
         <div class="ppfb-fg">
-          <label class="ppfb-lbl" for="ppfb-em">Email Address <em>*</em></label>
+          <label class="ppfb-lbl" for="ppfb-em">Email Address</label>
           <input type="email" id="ppfb-em" class="ppfb-fi" placeholder="you@example.com">
           <div class="ppfb-err" id="ppfb-e-em">Enter a valid email</div>
         </div>
@@ -433,7 +433,7 @@
   function fmt(n){ return 'PKR '+Number(n).toLocaleString(); }
   function ne(v){ return v && v.trim().length > 0; }
   function isPhone(v){ return v && v.replace(/[^0-9]/g,'').length >= 10; }
-  function isEmail(v){ return v && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function isEmail(v){ return !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 
   function ppfbGo(step){
     for(var i=1;i<=4;i++){
@@ -559,7 +559,7 @@
     el('ppfb-rv-dur').textContent  = dur;
     el('ppfb-rv-name').textContent = bd.fn+' '+(bd.ln||'');
     el('ppfb-rv-ph').textContent   = bd.ph;
-    el('ppfb-rv-em').textContent   = bd.em;
+    el('ppfb-rv-em').textContent   = bd.em||'—';
 
     var ds = bd.dt ? new Date(bd.dt).toLocaleDateString('en-PK',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}) : '—';
     el('ppfb-rv-dt').textContent = ds;
@@ -597,7 +597,7 @@
       'Submitted: '+new Date().toLocaleString('en-PK',{timeZone:'Asia/Karachi'})+'\n\n'+
       'Customer: '+bd.fn+' '+(bd.ln||'')+'\n'+
       'WhatsApp: '+bd.ph+'\n'+
-      'Email: '+bd.em+'\n\n'+
+      'Email: '+(bd.em||'—')+'\n\n'+
       'Vehicle: '+bd.mk+' '+bd.mo+' '+bd.yr+'\n'+
       'Vehicle Type: '+vtLabels[selVt]+'\n'+
       'Package: '+pkgLabels[selPkg]+'\n'+
@@ -612,7 +612,7 @@
     fetch('https://formspree.io/f/xgoqpjvk',{
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({_subject:'PPF Booking: '+ref+' — '+bd.fn,_replyto:bd.em,message:body})
+      body:JSON.stringify({_subject:'PPF Booking: '+ref+' — '+bd.fn,_replyto:bd.em||undefined,message:body})
     }).then(function(){
       firePixelLead({service:'PPF - '+pkgLabels[selPkg], value: discOn ? final : price});
       ppfbShowSuccess(ref, ds, pkgLabels[selPkg]+' - '+vtLabels[selVt], price, discOn, disc, final);

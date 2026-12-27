@@ -121,7 +121,7 @@
             <div class="rad-cer-fg"><label class="rad-cer-fl" for="cf-ln">Last Name <em>*</em></label><input type="text" id="cf-ln" class="rad-cer-fi" placeholder="Khan" autocomplete="family-name"><div class="rad-cer-ferr" id="ce-ln">Enter your last name</div></div>
           </div>
           <div class="rad-cer-fg"><label class="rad-cer-fl" for="cf-ph">WhatsApp Number <em>*</em></label><input type="tel" id="cf-ph" class="rad-cer-fi" placeholder="+92 3XX XXXXXXX" autocomplete="tel"><div class="rad-cer-ferr" id="ce-ph">Enter a valid phone number</div></div>
-          <div class="rad-cer-fg"><label class="rad-cer-fl" for="cf-em">Email Address <em>*</em></label><input type="email" id="cf-em" class="rad-cer-fi" placeholder="you@example.com" autocomplete="email"><div class="rad-cer-ferr" id="ce-em">Enter a valid email</div></div>
+          <div class="rad-cer-fg"><label class="rad-cer-fl" for="cf-em">Email Address</label><input type="email" id="cf-em" class="rad-cer-fi" placeholder="you@example.com" autocomplete="email"><div class="rad-cer-ferr" id="ce-em">Enter a valid email</div></div>
           <div class="rad-cer-bnav"><button class="rad-cer-bbtn-back" disabled>← Back</button><button class="rad-cer-bbtn-next" onclick="cbNext(1)">Next: Vehicle Details →</button></div>
         </div>
 
@@ -251,7 +251,7 @@
 
   function chk(id,eid,fn){var el=document.getElementById(id);var er=document.getElementById(eid);if(!el||!er)return true;var ok=fn(el.value.trim());el.classList.toggle('rad-err',!ok);er.classList.toggle('show',!ok);return ok;}
   var ne=function(v){return v.length>0;};
-  var isEmail=function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);};
+  var isEmail=function(v){return !v.trim()||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);};
   var isPhone=function(v){return v.replace(/\D/g,'').length>=10;};
 
   function validate(step){
@@ -337,7 +337,7 @@
       method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({
         _subject:'New Anti-Rust Booking: '+ref+' - '+(cbd.fn||'')+' '+(cbd.ln||''),
-        _replyto:cbd.em||'',
+        _replyto:cbd.em||undefined,
         service:'Anti-Rust Undercoating',
         booking_ref:ref,
         submitted:new Date().toLocaleString('en-PK',{timeZone:'Asia/Karachi'}),
