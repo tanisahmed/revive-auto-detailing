@@ -20,9 +20,9 @@
       "settings": {
         "bg_image": "shopify://shop_images/SaveVid.Net_465833634_902958794742584_1281674818462951030_n.jpg",
         "tag": "PPF in Karachi",
-        "title": "Paint Protection Film (PPF)",
-        "subtitle": "Protect for Your Car's Paint for Years",
-        "desc": "NAR PPF Paint Protection Film — invisible, self-healing, and backed by a 5-7 year warranty. The smartest investment for your car.",
+        "title": "PPF Price in Karachi – Paint Protection Film",
+        "subtitle": "Protect Your Car's Paint for Years",
+        "desc": "Full body PPF in Karachi from PKR 200,000. Choose Crystalline, NAR Classic or NAR Premium film with 3 to 7 years warranty.",
         "btn1_text": "View Pricing",
         "btn2_text": "Book Slot Now"
       }
@@ -31,7 +31,7 @@
       "type": "ppf-comparison",
       "name": "PPF Comparison",
       "settings": {
-        "title": "PPF Comparison",
+        "title": "Crystalline vs NAR Classic vs NAR Premium PPF",
         "subtitle": "Compare film properties across all three options",
         "row_bg": "#ffffff",
         "logo1": "shopify://shop_images/Crystalline_Logo-01.png",
@@ -82,7 +82,7 @@
       "name": "PPF Pricing",
       "settings": {
         "btn_text": "Book Online & Save",
-        "title": "Choose Your Vehicle Type",
+        "title": "PPF Price for Hatchback, Sedan, SUV & XL SUV",
         "subtitle": "Select your vehicle to see accurate pricing",
         "cryst_name": "Crystalline PPF",
         "cryst_mil": "7.9 mil thickness",
@@ -119,7 +119,7 @@
       "type": "ppf-benefits",
       "name": "PPF Benefits",
       "settings": {
-        "title": "Why PPF?",
+        "title": "Why Your Car Needs PPF in Karachi",
         "subtitle": "The most comprehensive paint protection available for your vehicle"
       }
     },
@@ -176,7 +176,7 @@
       "name": "Our Work",
       "settings": {
         "tag": "Karachi • Revive Auto Detailing",
-        "title": "Our Work",
+        "title": "Our PPF Work in Karachi",
         "subtitle": "Real results on real cars — from our studio in Karachi"
       }
     },
@@ -242,7 +242,7 @@
       "name": "Customer Video Reviews",
       "settings": {
         "tag": "Real Customers • Real Results",
-        "title": "What Our Customers Say",
+        "title": "PPF Customer Reviews",
         "subtitle": "Watch real reviews from Karachi car owners"
       }
     },
@@ -310,7 +310,7 @@
       ],
       "name": "PPF FAQ",
       "settings": {
-        "title": "Frequently Asked Questions",
+        "title": "PPF Questions & Answers",
         "subtitle": "Everything you need to know about PPF"
       }
     },
