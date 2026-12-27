@@ -67,9 +67,6 @@
   .ppf-btn { display: block; width: 100%; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 700; background: #1e3a8a; color: #fff; border: 2px solid #1e3a8a; cursor: pointer; font-family: 'Nunito Sans', sans-serif; transition: all 0.22s ease; box-shadow: 0 4px 14px rgba(30,58,138,0.35); letter-spacing: 0.02em; }
   .ppf-btn:hover { background: #1e3a8a; color: #fff; border-color: #1e3a8a; box-shadow: 0 8px 24px rgba(30,58,138,0.4); transform: scale(1.04); }
   .ppf-btn:active { transform: scale(0.99); box-shadow: 0 2px 8px rgba(30,58,138,0.25); }
-  .ppf-btn-cryst { background: #C0392B !important; border-color: #C0392B !important; box-shadow: 0 4px 14px rgba(192,57,43,0.35) !important; }
-  .ppf-btn-cryst:hover { background: #C0392B !important; color: #fff !important; border-color: #C0392B !important; box-shadow: 0 8px 24px rgba(192,57,43,0.4) !important; transform: scale(1.04); }
-  .ppf-btn-cryst:active { background: #C0392B !important; color: #fff !important; }
 
   @media (max-width: 768px) {
     .ppf-cards { grid-template-columns: 1fr; gap: 2rem; }
@@ -87,6 +84,18 @@
   @media (max-width: 480px) {
     .ppf-tabs { flex-wrap: nowrap; gap: 0.35rem; }
     .ppf-tab { flex: 1; padding: 0.55rem 0.4rem; font-size: 0.72rem; white-space: nowrap; }
+  }
+  /* Online booking offer */
+  .ppf-price { font-size: 31px; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+  .ppf-badge { background: #047857; }
+  .ppf-offer { border: 1.5px dashed #10b981; background: #f0fdf4; border-radius: 9px; padding: 8px 6px; margin-bottom: 12px; text-align: center; color: #065f46; line-height: 1.4; }
+  .ppf-offer b { display: block; font-size: 14px; font-weight: 800; color: #047857; }
+  .ppf-offer span { display: block; font-size: 11.5px; }
+  .ppf-btn { padding: 14px 6px; font-size: 15px; font-weight: 800; background: #047857; border-color: #047857; box-shadow: 0 4px 14px rgba(4,120,87,0.35); letter-spacing: 0; }
+  .ppf-btn:hover { background: #065f46; border-color: #065f46; box-shadow: 0 8px 24px rgba(4,120,87,0.4); transform: scale(1.02); }
+  .ppf-btn:focus-visible { outline: 3px solid #1e3a8a; outline-offset: 2px; }
+  @media (max-width: 768px) {
+    .ppf-btn { font-size: 16px; padding: 15px 6px; }
   }
 </style>
 
@@ -132,8 +141,8 @@
         <div class="ppf-card-body">
           <div class="ppf-vtype-badge" id="ppfb-cr-badge"><span id="ppfb-cr-badge-txt">Hatchback</span></div>
           <div id="ppf-cr-price" class="ppf-price">PKR 180,000</div>
-          <div class="ppf-tagline">Entry-level PPF protection</div>
-          <button class="ppf-btn ppf-btn-cryst" id="ppf-cr-btn">{{ section.settings.btn_text | default: "Select Package" }}</button>
+          <div class="ppf-offer"><b>5% OFF on online booking</b><span>Save <span id="ppf-cr-save" style="display:inline;"></span>. Not valid on walk-in.</span></div>
+          <button class="ppf-btn" id="ppf-cr-btn">{{ section.settings.btn_text | default: "Select Package" }}</button>
           <div id="ppf-cr-dur" class="ppf-process" style="margin-top:8px;margin-bottom:12px;">&#9201; Process: 3 Working Days</div>
           <div class="ppf-included-title">What's included in PPF installation</div>
           <div class="ppf-included-list">
@@ -158,7 +167,7 @@
         <div class="ppf-card-body">
           <div class="ppf-vtype-badge" id="ppfb-c-badge"><span id="ppfb-c-badge-txt">Hatchback</span></div>
           <div id="ppf-c-price" class="ppf-price">PKR 260,000</div>
-          <div class="ppf-tagline">Complete PPF from bumper to bumper</div>
+          <div class="ppf-offer"><b>5% OFF on online booking</b><span>Save <span id="ppf-c-save" style="display:inline;"></span>. Not valid on walk-in.</span></div>
           <button class="ppf-btn" id="ppf-c-btn">{{ section.settings.btn_text | default: "Select Package" }}</button>
           <div id="ppf-c-dur" class="ppf-process" style="margin-top:8px;margin-bottom:12px;">&#9201; Process: 3 Working Days</div>
           <div class="ppf-included-title">What's included in PPF installation</div>
@@ -195,7 +204,7 @@
         <div class="ppf-card-body">
           <div class="ppf-vtype-badge" id="ppfb-p-badge"><span id="ppfb-p-badge-txt">Hatchback</span></div>
           <div id="ppf-p-price" class="ppf-price">PKR 290,000</div>
-          <div class="ppf-tagline">Complete PPF from bumper to bumper</div>
+          <div class="ppf-offer"><b>5% OFF on online booking</b><span>Save <span id="ppf-p-save" style="display:inline;"></span>. Not valid on walk-in.</span></div>
           <button class="ppf-btn" id="ppf-p-btn">{{ section.settings.btn_text | default: "Select Package" }}</button>
           <div id="ppf-p-dur" class="ppf-process" style="margin-top:8px;margin-bottom:12px;">&#9201; Process: 3 Working Days</div>
           <div class="ppf-included-title">What's included in PPF installation</div>
@@ -242,6 +251,15 @@
 
   function fmt(n) { return 'PKR ' + Number(n).toLocaleString(); }
 
+  var currentV = 'hatchback';
+  var btnText = {{ section.settings.btn_text | default: "Book Online & Save" | json }};
+
+  function showSaving(k, price) {
+    var save = Math.round(price * 0.05);
+    document.getElementById('ppf-' + k + '-save').textContent = fmt(save);
+    document.getElementById('ppf-' + k + '-btn').textContent = btnText + ' ' + save.toLocaleString() + ' →';
+  }
+
   function switchVehicle(vtype) {
     var d = pricing[vtype];
     if (!d) return;
@@ -260,6 +278,11 @@
     var crd=document.getElementById('ppf-cr-dur'); if(crd) crd.innerHTML='&#9201; Process: '+d.crdur;
     document.getElementById('ppf-c-price').textContent = fmt(d.classic.price);
     document.getElementById('ppf-p-price').textContent = fmt(d.premium.price);
+    // 5% online booking saving
+    currentV = vtype;
+    showSaving('cr', d.crprice);
+    showSaving('c', d.classic.price);
+    showSaving('p', d.premium.price);
     document.getElementById('ppf-c-dur').innerHTML = '&#9201; Process: ' + d.classic.dur;
     document.getElementById('ppf-p-dur').innerHTML = '&#9201; Process: ' + d.premium.dur;
   }
@@ -275,17 +298,11 @@
     });
 
     // Buttons → PPF booking
-    var crBtn=document.getElementById('ppf-cr-btn'); if(crBtn){ crBtn.addEventListener('click', function(){ this.style.background='#10b981'; this.textContent='Selected ✓'; setTimeout(function(){ window.location.href='/pages/ppf-booking'; },400); }); }
-    document.getElementById('ppf-c-btn').addEventListener('click', function() {
-      this.style.background = '#10b981';
-      this.textContent = 'Selected ✓';
-      var self = this;
-      setTimeout(function() { window.location.href = '/pages/ppf-booking'; }, 400);
-    });
-    document.getElementById('ppf-p-btn').addEventListener('click', function() {
-      this.style.background = '#10b981';
-      this.textContent = 'Selected ✓';
-      setTimeout(function() { window.location.href = '/pages/ppf-booking'; }, 400);
+    var pkgs = { cr: 'crystalline', c: 'classic', p: 'premium' };
+    Object.keys(pkgs).forEach(function(k) {
+      document.getElementById('ppf-' + k + '-btn').addEventListener('click', function() {
+        window.location.href = '/pages/ppf-booking?vehicle=' + currentV + '&package=' + pkgs[k];
+      });
     });
 
     // Init hatchback

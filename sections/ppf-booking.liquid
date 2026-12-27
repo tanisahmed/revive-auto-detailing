@@ -125,6 +125,16 @@
   .ppfb-row { grid-template-columns: 1fr; }
   .ppfb-line { max-width: 2rem; }
 }
+/* Opened from the PPF pricing cards */
+.ppfb-applied { display: none; align-items: center; gap: 0.75rem; background: #047857; color: #fff; border-radius: 12px; padding: 0.9rem 1.1rem; margin-bottom: 1.5rem; }
+.ppfb-applied i { font-style: normal; flex: none; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: #047857; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.ppfb-applied b { display: block; font-size: 1.05rem; line-height: 1.3; }
+.ppfb-applied span { display: block; font-size: 0.82rem; line-height: 1.4; }
+.ppfb-pre .ppfb-applied.show { display: flex; }
+.ppfb-pre .ppfb-disc-chk-wrap, .ppfb-pre .ppfb-price-box.show { display: none; }
+.ppfb-pre #ppfb-vt { border-color: #6ee7b7; background-color: #ecfdf5; color: #065f46; font-weight: 700; }
+.ppfb-pre .ppfb-pkg.sel::after { content: '✓ Selected'; margin-left: auto; font-size: 0.75rem; font-weight: 700; color: #047857; white-space: nowrap; }
+.ppfb-pre .ppfb-disc-breakdown { margin-top: 1rem; }
 </style>
 
 <div class="rad-ppf-bk">
@@ -133,6 +143,12 @@
     <div class="rad-ppf-bk-hdr">
       <h1>{{ section.settings.title | default: "Book PPF Appointment" }}</h1>
       <p>{{ section.settings.subtitle | default: "Premium Paint Protection Film installation in Karachi" }}</p>
+    </div>
+
+    <!-- Discount applied (shown when opened from the pricing cards) -->
+    <div class="ppfb-applied" id="ppfb-applied" role="status">
+      <i aria-hidden="true">✓</i>
+      <div><b id="ppfb-ap-t"></b><span id="ppfb-ap-s"></span></div>
     </div>
 
     <!-- Progress -->
@@ -445,7 +461,6 @@
       if(!ok) return;
       bd.mk=el('ppfb-mk').value.trim(); bd.mo=el('ppfb-mo').value.trim();
       bd.yr=el('ppfb-yr').value.trim();
-      firePixelCustom('BookingStarted', {content_name: 'PPF - '+selPkg, vehicle_type: selVt});
       ppfbGo(2);
     }
     else if(step===2){
@@ -462,7 +477,6 @@
       if(!selTime){ showErr('ppfb-e-tm',true); ok=false; } else showErr('ppfb-e-tm',false);
       if(!ok) return;
       bd.dt=el('ppfb-dt').value; bd.tm=selTime;
-      firePixelSchedule({service: 'PPF - '+(selPkg||''), value: (selVt && selPkg && pricing[selVt]) ? pricing[selVt][selPkg].price : 0});
       ppfbBuildReview();
       ppfbGo(4);
     }
@@ -473,7 +487,6 @@
     showErr('ppfb-e-vt', false);
     ppfbUpdatePrices();
     ppfbDiscCalc();
-    firePixelCustom('PriceViewed', {content_name: 'PPF', vehicle_type: selVt});
   };
 
   function ppfbUpdatePrices(){
@@ -507,6 +520,7 @@
   };
 
   window.ppfbDiscCalc = function(){
+    ppfbApplied();
     var chk = el('ppfb-disc-chk');
     var box = el('ppfb-disc-breakdown');
     if(!chk || !box) return;
@@ -609,6 +623,7 @@
   };
 
   function ppfbShowSuccess(ref, ds, pkg, price, discOn, disc, final){
+    el('ppfb-applied').classList.remove('show');
     el('ppfb-s4').style.display='none';
     el('ppfb-prog') && (el('ppfb-prog').style.display='none');
     document.querySelector('.ppfb-prog') && (document.querySelector('.ppfb-prog').style.display='none');
@@ -627,64 +642,49 @@
     window.scrollTo({top:0,behavior:'smooth'});
   }
 
+  // Vehicle + package chosen on the PPF pricing cards
+  var fromCards = false;
+  function ppfbApplied(){
+    if(!fromCards || !selVt || !selPkg) return;
+    var names = {crystalline:'Crystalline PPF',classic:'NAR Classic PPF',premium:'NAR Premium PPF'};
+    el('ppfb-ap-t').textContent = 'Your '+fmt(Math.round(pricing[selVt][selPkg].price*0.05))+' discount is applied';
+    el('ppfb-ap-s').textContent = names[selPkg]+' for '+vtLabels[selVt]+'. Complete your booking to keep it.';
+    el('ppfb-applied').classList.add('show');
+  }
+  (function(){
+    var q = new URLSearchParams(window.location.search);
+    var v = q.get('vehicle'), p = q.get('package');
+    if(!vtLabels.hasOwnProperty(v) || ['crystalline','classic','premium'].indexOf(p) < 0) return;
+    fromCards = true;
+    document.querySelector('.rad-ppf-bk').classList.add('ppfb-pre');
+    document.querySelector('.rad-ppf-bk-hdr h1').textContent = 'Book PPF Appointment';
+    document.querySelector('.rad-ppf-bk-hdr p').textContent = 'Premium Paint Protection Film installation in Karachi';
+    document.querySelector('#ppfb-s1 .ppfb-step-desc').textContent = 'Your package is already selected. Just tell us about your car.';
+    el('ppfb-disc-chk').checked = true;
+    el('ppfb-vt').value = v;
+    ppfbVtChange();
+    ppfbSelPkg(p);
+  })();
+
   // Set min date
   var dtEl = el('ppfb-dt');
   if(dtEl) dtEl.min = new Date().toISOString().split('T')[0];
 
 })();
 
-  // ── Meta Pixel Events ──
+  // ── Meta Pixel — Lead Event ──
   function firePixelLead(params) {
     try {
-      if(typeof fbq !== 'function') return;
-      fbq('track', 'Lead', {
-        content_name: params.service || 'PPF',
-        content_category: 'Automotive Service',
-        value: params.value || 0,
-        currency: 'PKR'
-      });
+      if(typeof fbq === 'function') {
+        fbq('track', 'Lead', {
+          content_name: params.service || 'PPF',
+          content_category: 'Automotive Service',
+          value: params.value || 0,
+          currency: 'PKR'
+        });
+      }
     } catch(e) {}
   }
-
-  function firePixelSchedule(params) {
-    try {
-      if(typeof fbq !== 'function') return;
-      fbq('track', 'Schedule', {
-        content_name: params.service || 'PPF Appointment',
-        content_category: 'Automotive Service',
-        value: params.value || 0,
-        currency: 'PKR'
-      });
-    } catch(e) {}
-  }
-
-  function firePixelInitiate() {
-    try {
-      if(typeof fbq !== 'function') return;
-      fbq('track', 'InitiateCheckout', {
-        content_name: 'PPF Booking Form',
-        content_category: 'Automotive Service',
-        num_items: 1
-      });
-    } catch(e) {}
-  }
-
-  function firePixelCustom(eventName, params) {
-    try {
-      if(typeof fbq !== 'function') return;
-      fbq('trackCustom', eventName, params || {});
-    } catch(e) {}
-  }
-
-  // InitiateCheckout — form page load
-  try {
-    if(typeof fbq === 'function') {
-      fbq('track', 'InitiateCheckout', {
-        content_name: 'PPF Booking Form',
-        content_category: 'Automotive Service'
-      });
-    }
-  } catch(e) {}
 </script>
 
 {% schema %}

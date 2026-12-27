@@ -1,0 +1,55 @@
+{%- comment -%} Sunday off: booking date fields mein Sunday select nahi ho sakta {%- endcomment -%}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+<style>
+.flatpickr-day.flatpickr-disabled,.flatpickr-day.flatpickr-disabled:hover{color:#c0c4cc;background:#f3f4f6;text-decoration:line-through;cursor:not-allowed}
+.flatpickr-day.selected,.flatpickr-day.selected:hover{background:#1e3a8a;border-color:#1e3a8a}
+.flatpickr-day.today{border-color:#1e3a8a}
+.flatpickr-calendar{font-family:'Nunito Sans',sans-serif;z-index:99999!important}
+.rad-sun-msg{color:#b91c1c;font-size:13px;font-weight:600;margin-top:6px}
+.rad-sun-note{color:#6b7280;font-size:12px;margin-top:4px}
+</style>
+<script>
+(function(){
+  var SEL='input[type="date"]:not([name*="Send on"]),input[data-rad-date="1"]';
+  function isSun(v){ if(!v) return false; var p=v.split('-'); return new Date(+p[0],+p[1]-1,+p[2]).getDay()===0; }
+  function note(el,txt){
+    var n=el.parentNode.querySelector('.rad-sun-msg');
+    if(!txt){ if(n) n.remove(); return; }
+    if(!n){ n=document.createElement('div'); n.className='rad-sun-msg'; el.insertAdjacentElement('afterend',n); }
+    n.textContent=txt;
+  }
+  function guard(el){
+    function chk(){ if(isSun(el.value)){ el.value=''; note(el,'Sunday ko studio band hota hai. Please Monday se Saturday ke beech date select karein.'); el.dispatchEvent(new Event('change',{bubbles:true})); } else note(el,''); }
+    el.addEventListener('change',chk); el.addEventListener('input',chk);
+  }
+  function init(){
+    var els=document.querySelectorAll(SEL);
+    els.forEach(function(el){
+      if(el.getAttribute('data-rad-sun')) return;
+      el.setAttribute('data-rad-sun','1');
+      var hint=document.createElement('div'); hint.className='rad-sun-note'; hint.textContent='Sunday off hai (Mon-Sat, 9 AM - 7 PM)';
+      el.insertAdjacentElement('afterend',hint);
+      if(window.flatpickr){
+        try{
+          el.setAttribute('type','text'); el.setAttribute('readonly','readonly'); el.placeholder='Select date';
+          window.flatpickr(el,{dateFormat:'Y-m-d',altInput:true,altFormat:'D, d M Y',minDate:'today',disableMobile:true,
+            disable:[function(d){return d.getDay()===0;}],
+            onChange:function(s,v){ el.dispatchEvent(new Event('change',{bubbles:true})); el.dispatchEvent(new Event('input',{bubbles:true})); }});
+          var alt=el._flatpickr&&el._flatpickr.altInput; if(alt){ alt.className=el.className; alt.removeAttribute('readonly'); alt.setAttribute('readonly','readonly'); }
+          return;
+        }catch(e){ el.setAttribute('type','date'); }
+      }
+      guard(el);
+    });
+  }
+  function load(){
+    if(window.flatpickr||!document.querySelector(SEL)){ init(); return; }
+    var s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js';
+    s.onload=init; s.onerror=init; document.head.appendChild(s);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',load); else load();
+  document.addEventListener('submit',function(e){
+    e.target.querySelectorAll&&e.target.querySelectorAll('[data-rad-sun]').forEach(function(el){ if(isSun(el.value)){ e.preventDefault(); el.value=''; note(el,'Sunday off hai, koi aur din select karein.'); } });
+  },true);
+})();
+</script>
