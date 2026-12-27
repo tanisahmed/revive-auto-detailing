@@ -44,6 +44,7 @@
 .rad-det-why-btn:hover { background: #1e40af; transform: translateY(-1px); }
 .rad-det-why-btn-wa { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.75rem; background: transparent; color: #10b981; border: 2px solid #10b981; border-radius: 8px; font-weight: 700; font-size: 1rem; text-decoration: none; transition: all 0.2s; }
 .rad-det-why-btn-wa:hover { background: #10b981; color: #fff; }
+.rad-det-why-solo { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; }
 @media (max-width: 768px) { .rad-det-why-grid { grid-template-columns: 1fr; } .rad-det-why-title { font-size: 1.5rem; } }
 @media (max-width: 640px) {
   .rad-det-why-btns { flex-direction: row; flex-wrap: nowrap; gap: 0.5rem; }
@@ -51,9 +52,16 @@
 }
 </style>
 
+{%- liquid
+  assign has_ba = false
+  if section.settings.img_before != blank and section.settings.img_after != blank
+    assign has_ba = true
+  endif
+-%}
 <section class="rad-det-why">
   <div class="container">
-    <div class="rad-det-why-grid">
+    <div class="rad-det-why-grid{% unless has_ba %} rad-det-why-solo{% endunless %}">
+      {%- if has_ba -%}
       <div class="rad-ba-wrap" id="rad-ba-slider">
         <!-- Before image -->
         <div class="rad-ba-before">
@@ -112,6 +120,7 @@
         wrap.addEventListener('touchend',   function(){ dragging = false; });
       })();
       </script>
+      {%- endif -%}
       <div>
         <span class="rad-det-why-tag">{{ section.settings.tag }}</span>
         <h2 class="rad-det-why-title">{{ section.settings.title }}</h2>

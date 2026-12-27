@@ -19,15 +19,15 @@
       "name": "Detailing Hero",
       "settings": {
         "tag": "🚗 Karachi's Best Car Detailing",
-        "title": "Exterior & Interior",
-        "title_accent": "Car Detailing Karachi",
+        "title": "Car Detailing in Karachi –",
+        "title_accent": "Interior & Exterior",
         "subtitle": "Are you looking for premium car detailing in Karachi? RAD provides professional interior & exterior services to keep your car looking brand new with long-lasting shine!",
         "btn1_text": "View Pricing",
         "stat1_num": "800+",
         "stat1_lbl": "Cars Detailed",
         "stat2_num": "4.9 ⭐",
         "stat2_lbl": "Google Reviews",
-        "stat3_num": "2+",
+        "stat3_num": "3+",
         "stat3_lbl": "Years Experience"
       }
     },
@@ -36,7 +36,7 @@
       "name": "Detailing Pricing",
       "settings": {
         "book_url": "shopify://pages/detailing-booking",
-        "title": "Exterior & Interior Car Detailing Price",
+        "title": "Car Detailing Price in Karachi",
         "subtitle": "Professional detailing packages for all vehicle types",
         "int_hatch": "PKR 10,000",
         "int_sedan": "PKR 12,000",
@@ -57,7 +57,7 @@
       "name": "Detailing Why Section",
       "settings": {
         "tag": "Why Professional Detailing?",
-        "title": "Make Your Car Look Brand New — Inside & Outside!",
+        "title": "Why Your Car Needs Professional Detailing",
         "btn1_text": "Book Your Slot",
         "btn1_url": ""
       }
